@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <style>
+      .title { font: bold 44px Arial, sans-serif; fill: #4a2c00; }
+      .subtitle { font: 22px Arial, sans-serif; fill: #6b4a1f; }
+      .section { font: bold 24px Arial, sans-serif; fill: #4a2c00; }
+      .text { font: 20px Arial, sans-serif; fill: #333333; }
+      .small { font: 16px Arial, sans-serif; fill: #444444; }
+      .label { font: 16px Arial, sans-serif; fill: #333333; }
+      .price { font: bold 30px Arial, sans-serif; fill: #b45309; }
+      .footer { font: bold 24px Arial, sans-serif; fill: #7a3e00; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#fff8e7"/>
+  <rect x="0" y="0" width="1200" height="140" fill="#f6d365"/>
+  <circle cx="1080" cy="70" r="120" fill="#fcd34d" opacity="0.6"/>
+  <circle cx="980" cy="20" r="70" fill="#fde68a" opacity="0.7"/>
+
+  <!-- Header -->
+  <text x="60" y="65" class="title">PisGri — Keripik Pisang Renyah</text>
+  <text x="60" y="105" class="subtitle">Produk Olahan UMKM Agribisnis | Dari Pisang Lokal untuk Pasar Digital</text>
+
+  <!-- Left card: product info -->
+  <rect x="60" y="180" width="520" height="420" rx="20" fill="#ffffff" stroke="#f0c36a" stroke-width="2"/>
+  <text x="90" y="230" class="section">Keunggulan Produk</text>
+  <circle cx="100" cy="270" r="6" fill="#d97706"/><text x="120" y="276" class="text">Bahan pisang dari petani lokal</text>
+  <circle cx="100" cy="310" r="6" fill="#d97706"/><text x="120" y="316" class="text">Renyah, gurih, tanpa pengawet</text>
+  <circle cx="100" cy="350" r="6" fill="#d97706"/><text x="120" y="356" class="text">Kemasan praktis (100 g)</text>
+  <circle cx="100" cy="390" r="6" fill="#d97706"/><text x="120" y="396" class="text">Mendukung UMKM &amp; agribisnis lokal</text>
+
+  <text x="90" y="450" class="section">Varian &amp; Harga (Contoh)</text>
+  <text x="120" y="490" class="text">Original Gurih</text><text x="380" y="490" class="price">Rp10.000</text>
+  <text x="120" y="530" class="text">Cokelat / Balado</text><text x="380" y="530" class="price">Rp12.000</text>
+  <text x="90" y="575" class="small">*Harga ilustrasi, dapat disesuaikan dengan biaya produksi.</text>
+
+  <!-- Right card: chart -->
+  <rect x="620" y="180" width="520" height="420" rx="20" fill="#ffffff" stroke="#f0c36a" stroke-width="2"/>
+  <text x="650" y="230" class="section">Contoh Target Penjualan 1 Bulan (Ilustrasi)</text>
+  <text x="650" y="258" class="small">Satuan: bungkus (100 g)</text>
+
+  <!-- Axes -->
+  <line x1="700" y1="300" x2="700" y2="530" stroke="#999" stroke-width="1"/>
+  <line x1="700" y1="530" x2="1080" y2="530" stroke="#999" stroke-width="1"/>
+  <!-- Grid labels -->
+  <text x="660" y="535" class="label">0</text>
+  <line x1="700" y1="480" x2="1080" y2="480" stroke="#eee" stroke-width="1"/>
+  <text x="645" y="485" class="label">25</text>
+  <line x1="700" y1="430" x2="1080" y2="430" stroke="#eee" stroke-width="1"/>
+  <text x="645" y="435" class="label">50</text>
+  <line x1="700" y1="380" x2="1080" y2="380" stroke="#eee" stroke-width="1"/>
+  <text x="645" y="385" class="label">75</text>
+  <line x1="700" y1="330" x2="1080" y2="330" stroke="#eee" stroke-width="1"/>
+  <text x="637" y="335" class="label">100</text>
+
+  <!-- Bars (values: Minggu1=40, Minggu2=60, Minggu3=75, Minggu4=95) scale: 2px per bungkus from 530 up -->
+  <rect x="740" y="450" width="60" height="80" rx="6" fill="#f59e0b"/>
+  <text x="752" y="445" class="label">40</text>
+  <text x="742" y="555" class="label">Minggu 1</text>
+
+  <rect x="825" y="410" width="60" height="120" rx="6" fill="#f59e0b"/>
+  <text x="837" y="405" class="label">60</text>
+  <text x="827" y="555" class="label">Minggu 2</text>
+
+  <rect x="910" y="380" width="60" height="150" rx="6" fill="#ea580c"/>
+  <text x="922" y="375" class="label">75</text>
+  <text x="912" y="555" class="label">Minggu 3</text>
+
+  <rect x="995" y="340" width="60" height="190" rx="6" fill="#c2410c"/>
+  <text x="1007" y="335" class="label">95</text>
+  <text x="997" y="555" class="label">Minggu 4</text>
+
+  <text x="650" y="585" class="small">Kenaikan target didorong oleh promosi rutin di media sosial.</text>
+
+  <!-- Bottom channels -->
+  <rect x="60" y="640" width="1080" height="110" rx="18" fill="#fff1c2" stroke="#f0c36a" stroke-width="2"/>
+  <text x="90" y="682" class="section">Kanal Pemasaran Digital:</text>
+  <text x="400" y="682" class="text">Instagram @pisgri.official  |  WhatsApp 08xx-xxxx-xxxx  |  TikTok @pisgri  |  Marketplace</text>
+  <text x="90" y="725" class="footer">Pesan sekarang: PisGri — Renyahnya Lokal, Untungnya Maksimal.</text>
+</svg>

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laporan Proyek Mini AI - Agribisnis | PisGri</title>
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --paper: #ffffff;
+      --ink: #2b2118;
+      --muted: #6b5b4b;
+      --brand: #c96a12;
+      --brand-dark: #7a3e00;
+      --brand-soft: #fff1d6;
+      --line: #ecdcc3;
+      --green: #1f8f5f;
+      --green-soft: #ecf8f2;
+      --shadow: 0 8px 24px rgba(74, 44, 0, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fff6df 0%, var(--bg) 220px);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 250, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--brand-dark);
+    }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #f6c453, #d97706);
+      display: grid; place-items: center; color: #fff; font-size: 20px; box-shadow: var(--shadow);
+    }
+    .brand small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line); background: #fff; color: var(--brand-dark);
+      padding: 10px 14px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      text-decoration: none; font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--brand); color: #fff; border-color: var(--brand);
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .hero {
+      max-width: 1180px; margin: 28px auto 0; padding: 0 24px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #7a3e00 0%, #c96a12 55%, #f0b34a 100%);
+      color: #fff; border-radius: 24px; padding: 36px 36px 28px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px;
+      background: rgba(255,255,255,0.12); border-radius: 50%;
+    }
+    .eyebrow {
+      display: inline-block; background: rgba(255,255,255,0.18); padding: 6px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .3px;
+    }
+    .hero h1 { margin: 14px 0 10px; font-size: 38px; line-height: 1.2; color: #fff; }
+    .hero p { margin: 0; max-width: 760px; color: #fff6e6; font-size: 17px; }
+    .hero-stats {
+      margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .stat .label { font-size: 12px; color: #ffe8bf; text-transform: uppercase; letter-spacing: .5px; }
+    .stat .value { font-size: 18px; font-weight: 800; margin-top: 4px; }
+
+    .layout {
+      max-width: 1180px; margin: 24px auto 60px; padding: 0 24px;
+      display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start;
+    }
+    .sidebar { position: sticky; top: 84px; display: grid; gap: 16px; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 22px; }
+    .toc h3, .meta-card h3 { margin: 0 0 12px; font-size: 16px; color: var(--brand-dark); }
+    .toc a {
+      display: block; padding: 9px 10px; margin: 2px 0; color: var(--muted);
+      text-decoration: none; border-radius: 10px; font-size: 14px;
+    }
+    .toc a:hover { background: var(--brand-soft); color: var(--brand-dark); }
+    .meta-list { margin: 0; padding: 0; list-style: none; }
+    .meta-list li { padding: 9px 0; border-bottom: 1px dashed #ecdcc3; font-size: 14px; }
+    .meta-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .meta-list span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+    .meta-list strong { color: var(--ink); }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; background: #fff3d6; color: #8a4b00; margin-right: 6px; margin-top: 6px;
+    }
+
+    .content { display: grid; gap: 18px; }
+    .section { padding: 26px 28px; }
+    .section h2 {
+      margin: 0 0 14px; font-size: 26px; color: var(--brand-dark);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-num {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--brand-soft);
+      color: var(--brand); display: inline-grid; place-items: center; font-size: 14px; font-weight: 800;
+      border: 1px solid #f4d9a8; flex: 0 0 auto;
+    }
+    .section h3 { margin: 18px 0 8px; color: #5a330a; font-size: 18px; }
+    .section h4 { margin: 14px 0 6px; color: #6b3f10; font-size: 16px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 12px 20px; padding: 0; }
+    li { margin: 6px 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .mini {
+      background: #fffaf0; border: 1px solid #f2e3c8; border-radius: 14px; padding: 16px;
+    }
+    .mini h4 { margin: 0 0 6px; color: var(--brand-dark); }
+    .mini p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .prompt {
+      background: #fbf7f2; border: 1px solid #eadcc8; border-left: 5px solid var(--brand);
+      padding: 14px 16px; border-radius: 10px; margin: 10px 0; color: #3e2f21;
+    }
+    .prompt .plabel { font-size: 12px; font-weight: 800; color: var(--brand); text-transform: uppercase; margin-bottom: 6px; }
+    .result {
+      background: #f7fbff; border: 1px solid #dbeaf8; border-radius: 10px; padding: 12px 14px; margin: 10px 0;
+    }
+    .revision {
+      background: var(--green-soft); border: 1px solid #cfe9db; border-radius: 10px; padding: 12px 14px; margin: 10px 0;
+    }
+    .result .plabel, .revision .plabel { font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
+    .result .plabel { color: #2b6ea6; }
+    .revision .plabel { color: var(--green); }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 12px 0; font-size: 15px; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #eadfcd; }
+    th { background: #fff6e3; color: #6a3a00; font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    .table-wrap { border: 1px solid #eadfcd; border-radius: 14px; overflow: hidden; background: #fff; }
+
+    .preview {
+      background: #fffaf0; border: 1px solid #ecdcc3; border-radius: 14px; padding: 14px;
+    }
+    .preview img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #eadfcd; background: #fff; }
+
+    .callout {
+      background: #f3f9f6; border: 1px solid #cfe6d8; color: #1f5f42;
+      padding: 16px 18px; border-radius: 14px;
+    }
+    .callout strong { color: #174d35; }
+    .refs li { color: #444; font-size: 14px; }
+    .footer-note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 30px; }
+      .hero-stats, .grid-2 { grid-template-columns: 1fr; }
+      .section { padding: 22px 18px; }
+      .topbar-inner { padding: 12px 16px; }
+      .hero, .layout { padding: 0 16px; }
+      .actions .btn-secondary { display: none; }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .actions, .sidebar .toc { display: none !important; }
+      .layout { grid-template-columns: 1fr; margin: 0; max-width: none; padding: 0; }
+      .hero { max-width: none; padding: 0; margin: 0 0 12px; }
+      .hero-card { box-shadow: none; border-radius: 0; padding: 24px 0; color: #000; background: #fff; }
+      .hero-card::after { display: none; }
+      .hero p, .stat .label { color: #333; }
+      .eyebrow { background: #f5f5f5; color: #333; }
+      .stat { background: #faf7f2; border-color: #ddd; }
+      .card { box-shadow: none; }
+      .section { break-inside: avoid-page; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          PisGri Project
+          <small>Laporan Proyek Mini Berbasis AI</small>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="#lampiran">Lihat Lampiran</a>
+        <button class="btn btn-primary" onclick="window.print()">Simpan / Cetak PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="eyebrow">MKWU &bull; Agribisnis &bull; Individu</span>
+      <h1>Strategi Pemasaran Digital Produk Olahan Pisang<br/>"Keripik Pisang PisGri"</h1>
+      <p>Proyek mini berbasis AI yang menggabungkan ide produk agribisnis, strategi pemasaran digital sederhana, dan visualisasi promosi untuk UMKM olahan hasil pertanian.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="label">Program Studi</div><div class="value">Agribisnis</div></div>
+        <div class="stat"><div class="label">Bentuk Proyek</div><div class="value">Artikel + Visualisasi</div></div>
+        <div class="stat"><div class="label">Tools AI</div><div class="value">ChatGPT + Canva AI</div></div>
+        <div class="stat"><div class="label">Luaran</div><div class="value">Produk &amp; Laporan</div></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="card card-pad meta-card">
+        <h3>Identitas Mahasiswa</h3>
+        <ul class="meta-list">
+          <li><span>Nama</span><strong>[Isi nama kamu]</strong></li>
+          <li><span>NIM</span><strong>[Isi NIM]</strong></li>
+          <li><span>Kelas</span><strong>[Isi kelas]</strong></li>
+          <li><span>Mata Kuliah</span><strong>MKWU (Dasar-dasar / Proyek Mini AI)</strong></li>
+          <li><span>Topik</span><strong>Pemasaran Digital Keripik Pisang "PisGri"</strong></li>
+        </ul>
+        <div style="margin-top:10px;">
+          <span class="badge">Individu</span>
+          <span class="badge">Bobot 36%</span>
+          <span class="badge">Minggu ke-16</span>
+        </div>
+      </div>
+
+      <nav class="card card-pad toc">
+        <h3>Daftar Isi</h3>
+        <a href="#a">A. Gambaran Umum</a>
+        <a href="#b">B. Latar Belakang</a>
+        <a href="#c">C. Tujuan</a>
+        <a href="#d">D. Manfaat</a>
+        <a href="#e">E. Luaran</a>
+        <a href="#f">F. Alur Pengerjaan</a>
+        <a href="#g">G. Analisis Pemasaran</a>
+        <a href="#h">H. Hasil Produk</a>
+        <a href="#i">I. Evaluasi</a>
+        <a href="#j">J. Etika AI</a>
+        <a href="#k">K. Kesimpulan</a>
+        <a href="#l">L. Daftar Pustaka</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <section class="card section" id="a">
+        <h2><span class="section-num">A</span>Gambaran Umum Proyek</h2>
+        <p>Proyek mini ini membuat konten pemasaran digital sederhana untuk produk UMKM agribisnis berupa keripik pisang merek fiktif <strong>"PisGri"</strong>. Proyek memanfaatkan AI untuk membantu menyusun ide produk, naskah promosi, analisis pemasaran, serta visualisasi materi promosi. Luaran proyek berupa artikel promosi/produk dan visualisasi promosi sederhana.</p>
+        <p>Proyek ini dipilih karena sesuai dengan bidang Agribisnis, yaitu pengolahan hasil pertanian (nilai tambah komoditas pisang) dan pemasaran produk UMKM.</p>
+      </section>
+
+      <section class="card section" id="b">
+        <h2><span class="section-num">B</span>Latar Belakang</h2>
+        <p>Pisang merupakan komoditas hortikultura yang banyak diproduksi di Indonesia dan mudah ditemukan di berbagai daerah. Namun, pisang segar memiliki umur simpan relatif pendek sehingga berisiko mengalami penurunan nilai jual jika tidak segera terjual. Salah satu solusi agribisnis adalah melakukan pengolahan menjadi produk bernilai tambah, seperti keripik pisang.</p>
+        <p>Di sisi lain, banyak UMKM produk olahan pertanian masih menghadapi kendala pemasaran, terutama pemasaran digital. Padahal, media sosial dan aplikasi pesan instan dapat membantu UMKM menjangkau konsumen lebih luas dengan biaya rendah. Pada proyek ini, AI dimanfaatkan sebagai alat bantu untuk menyusun ide pemasaran, membuat draft konten promosi, dan merancang konsep visual secara lebih cepat dan terstruktur.</p>
+      </section>
+
+      <section class="card section" id="c">
+        <h2><span class="section-num">C</span>Tujuan Proyek</h2>
+        <ol>
+          <li>Menghasilkan materi pemasaran digital (artikel promosi dan visualisasi) untuk produk olahan hasil pertanian berupa keripik pisang.</li>
+          <li>Menerapkan minimal satu tools AI dalam proses pembuatan konten agribisnis secara kreatif dan bertanggung jawab.</li>
+          <li>Menyusun strategi pemasaran digital sederhana yang relevan untuk UMKM agribisnis.</li>
+          <li>Mendokumentasikan proses penggunaan AI (prompt, revisi, dan hasil) secara transparan.</li>
+        </ol>
+      </section>
+
+      <section class="card section" id="d">
+        <h2><span class="section-num">D</span>Manfaat Proyek</h2>
+        <div class="grid-2">
+          <div class="mini"><h4>Bagi Mahasiswa</h4><p>Melatih kemampuan memanfaatkan AI untuk mendukung kegiatan agribisnis, khususnya pengembangan ide produk dan pemasaran digital.</p></div>
+          <div class="mini"><h4>Bagi UMKM</h4><p>Memberikan contoh konten promosi digital yang dapat digunakan untuk meningkatkan daya tarik dan jangkauan pasar produk olahan pertanian.</p></div>
+          <div class="mini"><h4>Bagi Konsumen</h4><p>Memperoleh informasi produk yang jelas, menarik, dan mudah dipahami.</p></div>
+          <div class="mini"><h4>Bagi Pembelajaran</h4><p>Menunjukkan praktik penggunaan AI yang produktif, etis, dan sesuai konteks bidang studi.</p></div>
+        </div>
+      </section>
+
+      <section class="card section" id="e">
+        <h2><span class="section-num">E</span>Deskripsi Produk / Luaran</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Luaran</th><th>File</th><th>Deskripsi</th></tr>
+            <tr><td><strong>Artikel Promosi</strong></td><td><code>Artikel_Produk_Keripik_Pisang.md</code></td><td>Deskripsi produk PisGri, keunggulan, target pasar, SWOT, strategi pemasaran 4P, rencana konten, dan CTA.</td></tr>
+            <tr><td><strong>Visualisasi Promosi</strong></td><td><code>visualisasi_promosi_keripik_pisang.svg</code></td><td>Poster/infografis sederhana berisi nilai jual produk, harga contoh, target penjualan ilustratif, dan kanal pemasaran digital.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section" id="f">
+        <h2><span class="section-num">F</span>Alur Pengerjaan</h2>
+
+        <h3>1) Pemilihan Topik</h3>
+        <p>Topik dipilih berdasarkan bidang Agribisnis, yaitu pemasaran produk olahan hasil pertanian. Pisang dipilih karena merupakan komoditas lokal yang mudah didapat, memiliki potensi nilai tambah melalui pengolahan, cocok untuk UMKM dengan modal relatif terjangkau, dan mudah dipasarkan secara digital.</p>
+
+        <h3>2) Penentuan Tujuan dan Manfaat</h3>
+        <p>Tujuan ditetapkan untuk menghasilkan materi promosi digital yang siap digunakan. Manfaat diarahkan pada pembelajaran mahasiswa serta penerapan nyata pada UMKM agribisnis lokal.</p>
+
+        <h3>3) Pemilihan Tools AI</h3>
+        <ul>
+          <li><strong>ChatGPT:</strong> brainstorming ide merek, menyusun draft artikel promosi, merumuskan SWOT dan bauran pemasaran 4P, serta merapikan bahasa.</li>
+          <li><strong>Canva AI (Magic Design):</strong> referensi konsep visual promosi (tata letak, warna, elemen poster). Hasil visual akhir dibuat dalam bentuk file SVG sederhana agar mudah dilampirkan.</li>
+        </ul>
+
+        <h3>4) Dokumentasi Prompt, Revisi, dan Proses</h3>
+
+        <h4>Prompt 1 — Ide Produk &amp; Branding</h4>
+        <div class="prompt"><div class="plabel">Prompt</div>"Saya mahasiswa Agribisnis. Buatkan ide produk olahan pisang untuk UMKM, lengkap dengan nama merek, target pasar, keunggulan produk, dan nilai jualnya. Gunakan bahasa sederhana."</div>
+        <div class="result"><div class="plabel">Hasil AI (ringkas)</div>AI memberikan ide keripik pisang "PisGri" dengan target mahasiswa/keluarga, keunggulan bahan lokal, renyah, tanpa pengawet, dan kemasan praktis.</div>
+        <div class="revision"><div class="plabel">Revisi</div>Menambahkan konteks agribisnis (pisang dari petani lokal), varian rasa (original/cokelat/balado), serta contoh harga dan berat kemasan agar lebih realistis.</div>
+
+        <h4>Prompt 2 — Draft Artikel Promosi</h4>
+        <div class="prompt"><div class="plabel">Prompt</div>"Buatkan artikel promosi singkat untuk produk keripik pisang bernama PisGri. Sertakan deskripsi produk, manfaat/keunggulan, target pasar, strategi pemasaran digital (Instagram, WhatsApp, TikTok), dan call to action. Panjang 300-500 kata."</div>
+        <div class="result"><div class="plabel">Hasil AI (ringkas)</div>AI menghasilkan draft artikel dengan struktur lengkap, tetapi masih umum dan belum mencantumkan contoh harga serta strategi konten yang spesifik.</div>
+        <div class="revision"><div class="plabel">Revisi (Before → After)</div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Sebelum (umum)</th><th>Sesudah (spesifik)</th></tr>
+              <tr><td>"Promosikan produk di media sosial secara rutin."</td><td>"Instagram: foto produk &amp; behind the scene. WhatsApp Business: katalog &amp; status promo. TikTok: video proses mengiris/menggoreng/packing."</td></tr>
+            </table>
+          </div>
+          <p style="margin:8px 0 0;">Revisi tambahan: menambahkan tabel harga, rencana konten 1 minggu, CTA yang jelas, dan bahasa yang sesuai UMKM lokal.</p>
+        </div>
+
+        <h4>Prompt 3 — Analisis Pemasaran</h4>
+        <div class="prompt"><div class="plabel">Prompt</div>"Buatkan analisis SWOT singkat dan bauran pemasaran 4P untuk UMKM keripik pisang. Buat sederhana dan relevan untuk mahasiswa Agribisnis."</div>
+        <div class="result"><div class="plabel">Hasil AI (ringkas)</div>AI memberikan SWOT dasar dan poin 4P (Product, Price, Place, Promotion).</div>
+        <div class="revision"><div class="plabel">Revisi</div>Menyederhanakan istilah, menyesuaikan dengan sumber daya UMKM kecil, dan menambahkan rekomendasi praktis (bundling, pre-order, promosi lokal).</div>
+
+        <h4>Prompt 4 — Konsep Visual</h4>
+        <div class="prompt"><div class="plabel">Prompt (Canva AI / Magic Design)</div>"Buat desain poster promosi keripik pisang UMKM, warna kuning cokelat, gaya bersih dan modern, ada teks 'PisGri Keripik Pisang Renyah', harga, dan kontak WhatsApp."</div>
+        <div class="result"><div class="plabel">Hasil AI (ringkas)</div>AI menghasilkan beberapa template poster dengan kombinasi warna kuning-cokelat dan tata letak promosi.</div>
+        <div class="revision"><div class="plabel">Revisi</div>Memilih konsep paling sederhana, lalu membuat visualisasi SVG yang memuat informasi utama: nama produk, keunggulan, harga, target penjualan ilustratif, dan kanal pemesanan.</div>
+
+        <h3>5) Penyusunan Hasil Produk dan Laporan</h3>
+        <p>Setelah draft dari AI diperoleh, dilakukan seleksi, koreksi, dan penyesuaian isi. Hasil akhir disusun dalam bentuk laporan, artikel promosi, dan visualisasi.</p>
+      </section>
+
+      <section class="card section" id="g">
+        <h2><span class="section-num">G</span>Hasil Analisis Pemasaran Singkat</h2>
+        <h3>Analisis SWOT</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Komponen</th><th>Uraian</th></tr>
+            <tr><td><strong>Strengths (Kekuatan)</strong></td><td>Bahan baku pisang lokal mudah didapat; harga terjangkau; produk sederhana dan disukai banyak kalangan.</td></tr>
+            <tr><td><strong>Weaknesses (Kelemahan)</strong></td><td>Daya tahan produk terbatas; kapasitas produksi kecil; promosi masih terbatas.</td></tr>
+            <tr><td><strong>Opportunities (Peluang)</strong></td><td>Tren camilan lokal meningkat; pemasaran digital murah; peluang titip jual di warung/kampus.</td></tr>
+            <tr><td><strong>Threats (Ancaman)</strong></td><td>Persaingan produk camilan sejenis; harga bahan baku/minyak goreng fluktuatif.</td></tr>
+          </table>
+        </div>
+
+        <h3>Bauran Pemasaran 4P</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Unsur</th><th>Strategi</th></tr>
+            <tr><td><strong>Product</strong></td><td>Keripik pisang renyah 100 g, varian original/cokelat/balado, kemasan simpel dan higienis.</td></tr>
+            <tr><td><strong>Price</strong></td><td>Rp10.000–Rp12.000 per bungkus; paket bundling untuk meningkatkan penjualan.</td></tr>
+            <tr><td><strong>Place</strong></td><td>Penjualan via WhatsApp, Instagram, titip jual warung sekitar, dan COD area kampus/sekolah.</td></tr>
+            <tr><td><strong>Promotion</strong></td><td>Konten foto/video proses produksi, testimoni pelanggan, promo akhir pekan, dan status WhatsApp.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section" id="h">
+        <h2><span class="section-num">H</span>Hasil Produk</h2>
+        <p>Hasil produk proyek ini adalah:</p>
+        <ol>
+          <li>Artikel promosi produk keripik pisang "PisGri" (file terlampir).</li>
+          <li>Visualisasi promosi sederhana (file SVG terlampir).</li>
+        </ol>
+        <p>Produk ini menunjukkan pemanfaatan AI sebagai alat bantu ide, penulisan, dan perancangan konsep visual. Keputusan akhir (pemilihan ide, koreksi isi, penyesuaian konteks lokal) tetap dilakukan oleh mahasiswa.</p>
+
+        <h3>Pratinjau Visualisasi</h3>
+        <div class="preview">
+          <img src="visualisasi_promosi_keripik_pisang.svg" alt="Visualisasi promosi PisGri" />
+        </div>
+      </section>
+
+      <section class="card section" id="i">
+        <h2><span class="section-num">I</span>Evaluasi Proyek</h2>
+        <div class="grid-2">
+          <div class="mini"><h4>Kesesuaian Bidang Studi</h4><p>Proyek relevan dengan Agribisnis karena membahas produk olahan pertanian dan strategi pemasarannya.</p></div>
+          <div class="mini"><h4>Kemanfaatan AI</h4><p>AI membantu mempercepat brainstorming, menyusun draft, dan merapikan struktur konten.</p></div>
+          <div class="mini"><h4>Keterbatasan AI</h4><p>Output AI masih umum, sehingga perlu dicek, disesuaikan dengan konteks lokal, dan tidak bisa langsung dipakai tanpa revisi.</p></div>
+          <div class="mini"><h4>Hasil Akhir</h4><p>Materi promosi yang dihasilkan sederhana, jelas, dan dapat dikembangkan lebih lanjut oleh UMKM.</p></div>
+        </div>
+      </section>
+
+      <section class="card section" id="j">
+        <h2><span class="section-num">J</span>Etika dan Tanggung Jawab Penggunaan AI</h2>
+        <ul>
+          <li>AI digunakan sebagai <strong>alat bantu</strong>, bukan pengganti seluruh proses berpikir dan pengambilan keputusan.</li>
+          <li>Hasil AI diperiksa kembali, diedit, dan disesuaikan dengan konteks agribisnis/UMKM lokal.</li>
+          <li>Informasi harga, target penjualan, dan data pada proyek ini bersifat <strong>contoh/ilustrasi</strong> untuk keperluan tugas.</li>
+          <li>Tidak menggunakan AI untuk menghasilkan klaim palsu atau menyesatkan konsumen.</li>
+          <li>Mencantumkan proses penggunaan AI secara transparan (prompt, hasil ringkas, dan revisi).</li>
+        </ul>
+      </section>
+
+      <section class="card section" id="k">
+        <h2><span class="section-num">K</span>Kesimpulan</h2>
+        <p>Pemanfaatan AI dapat membantu mahasiswa Agribisnis dalam menyusun ide usaha, materi promosi, dan strategi pemasaran digital secara lebih cepat dan terstruktur. Dalam proyek ini, AI digunakan untuk membuat draft konten dan konsep visual produk keripik pisang "PisGri". Namun, hasil AI tetap memerlukan evaluasi dan revisi agar sesuai dengan kebutuhan nyata UMKM, kondisi pasar lokal, dan prinsip penggunaan AI yang bertanggung jawab.</p>
+      </section>
+
+      <section class="card section" id="l">
+        <h2><span class="section-num">L</span>Daftar Pustaka</h2>
+        <ul class="refs">
+          <li>Kementerian Pertanian RI. (2023). <em>Pentingnya Pengolahan Hasil Pertanian untuk Meningkatkan Nilai Tambah</em>.</li>
+          <li>Kotler, P., &amp; Armstrong, G. (2018). <em>Principles of Marketing</em> (17th ed.). Pearson.</li>
+          <li>Kementerian Koperasi dan UKM RI. (2022). <em>Panduan Pemasaran Digital bagi UMKM</em>.</li>
+          <li>OpenAI. (2026). <em>ChatGPT</em> [AI tool]. https://chat.openai.com/</li>
+          <li>Canva. (2026). <em>Canva Magic Design</em> [AI design tool]. https://www.canva.com/</li>
+        </ul>
+        <p class="footer-note"><em>Catatan: Daftar pustaka dapat disesuaikan dengan sumber yang digunakan dosen/kelas.</em></p>
+      </section>
+
+      <section class="card section" id="lampiran">
+        <h2><span class="section-num">+</span>Lampiran &amp; Cara Pengumpulan</h2>
+        <ul>
+          <li><code>Artikel_Produk_Keripik_Pisang.md</code></li>
+          <li><code>visualisasi_promosi_keripik_pisang.svg</code></li>
+        </ul>
+        <div class="callout">
+          <strong>Cara simpan ke PDF:</strong> Klik tombol <strong>"Simpan / Cetak PDF"</strong> di atas (atau tekan <kbd>Ctrl</kbd> + <kbd>P</kbd>) &rarr; pilih <em>Save as PDF</em> &rarr; aktifkan <em>Background graphics</em> agar warna/tampilan ikut tersimpan.
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
